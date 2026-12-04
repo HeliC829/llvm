@@ -30128,8 +30128,13 @@ bool RISCVTargetLowering::isUsedByReturnOnly(SDNode *N, SDValue &Chain) const {
     return isUsedByReturnOnly(Copy, Chain);
   }
 
-  // TODO: Handle additional opcodes in order to support tail-calling libcalls
-  // with soft float ABIs.
+  // RV64 returns soft f32 values as an i32 bitcast any-extended to XLEN.
+  if (Copy->getOpcode() == ISD::ANY_EXTEND && Subtarget.is64Bit() &&
+      N->getOpcode() == ISD::BITCAST && N->getValueType(0) == MVT::i32 &&
+      N->getOperand(0).getValueType() == MVT::f32 &&
+      Copy->getValueType(0) == MVT::i64)
+    return isUsedByReturnOnly(Copy, Chain);
+
   if (Copy->getOpcode() != ISD::CopyToReg) {
     return false;
   }
