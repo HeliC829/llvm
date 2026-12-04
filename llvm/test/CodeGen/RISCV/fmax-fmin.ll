@@ -11,12 +11,7 @@ define float @maxnum_f32(float %x, float %y) nounwind {
 ;
 ; R64-LABEL: maxnum_f32:
 ; R64:       # %bb.0:
-; R64-NEXT:    addi sp, sp, -16
-; R64-NEXT:    sd ra, 8(sp) # 8-byte Folded Spill
-; R64-NEXT:    call fmaxf
-; R64-NEXT:    ld ra, 8(sp) # 8-byte Folded Reload
-; R64-NEXT:    addi sp, sp, 16
-; R64-NEXT:    ret
+; R64-NEXT:    tail fmaxf
 ;
 ; LP64F-LABEL: maxnum_f32:
 ; LP64F:       # %bb.0:
@@ -204,12 +199,7 @@ define float @minnum_f32(float %x, float %y) nounwind {
 ;
 ; R64-LABEL: minnum_f32:
 ; R64:       # %bb.0:
-; R64-NEXT:    addi sp, sp, -16
-; R64-NEXT:    sd ra, 8(sp) # 8-byte Folded Spill
-; R64-NEXT:    call fminf
-; R64-NEXT:    ld ra, 8(sp) # 8-byte Folded Reload
-; R64-NEXT:    addi sp, sp, 16
-; R64-NEXT:    ret
+; R64-NEXT:    tail fminf
 ;
 ; LP64F-LABEL: minnum_f32:
 ; LP64F:       # %bb.0:
