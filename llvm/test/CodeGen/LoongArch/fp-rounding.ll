@@ -13,13 +13,29 @@ define float @ceil_f32(float %i) nounwind {
 ;
 ; LA64F-LABEL: ceil_f32:
 ; LA64F:       # %bb.0: # %entry
-; LA64F-NEXT:    pcaddu18i $t8, %call36(ceilf)
-; LA64F-NEXT:    jr $t8
+; LA64F-NEXT:    fabs.s $fa1, $fa0
+; LA64F-NEXT:    lu12i.w $a0, 307200
+; LA64F-NEXT:    movgr2fr.w $fa2, $a0
+; LA64F-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; LA64F-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; LA64F-NEXT:    ftintrp.w.s $fa1, $fa1
+; LA64F-NEXT:    ffint.s.w $fa1, $fa1
+; LA64F-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; LA64F-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; LA64F-NEXT:    ret
 ;
 ; NOLSX-LABEL: ceil_f32:
 ; NOLSX:       # %bb.0: # %entry
-; NOLSX-NEXT:    pcaddu18i $t8, %call36(ceilf)
-; NOLSX-NEXT:    jr $t8
+; NOLSX-NEXT:    fabs.s $fa1, $fa0
+; NOLSX-NEXT:    lu12i.w $a0, 307200
+; NOLSX-NEXT:    movgr2fr.w $fa2, $a0
+; NOLSX-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrp.w.s $fa1, $fa1
+; NOLSX-NEXT:    ffint.s.w $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: ceil_f32:
 ; LSX:       # %bb.0: # %entry
@@ -60,8 +76,16 @@ define double @ceil_f64(double %i) nounwind {
 ;
 ; NOLSX-LABEL: ceil_f64:
 ; NOLSX:       # %bb.0: # %entry
-; NOLSX-NEXT:    pcaddu18i $t8, %call36(ceil)
-; NOLSX-NEXT:    jr $t8
+; NOLSX-NEXT:    fabs.d $fa1, $fa0
+; NOLSX-NEXT:    lu52i.d $a0, $zero, 1075
+; NOLSX-NEXT:    movgr2fr.d $fa2, $a0
+; NOLSX-NEXT:    fcmp.clt.d $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrp.l.d $fa1, $fa1
+; NOLSX-NEXT:    ffint.d.l $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.d $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: ceil_f64:
 ; LSX:       # %bb.0: # %entry
@@ -83,13 +107,29 @@ define float @floor_f32(float %i) nounwind {
 ;
 ; LA64F-LABEL: floor_f32:
 ; LA64F:       # %bb.0: # %entry
-; LA64F-NEXT:    pcaddu18i $t8, %call36(floorf)
-; LA64F-NEXT:    jr $t8
+; LA64F-NEXT:    fabs.s $fa1, $fa0
+; LA64F-NEXT:    lu12i.w $a0, 307200
+; LA64F-NEXT:    movgr2fr.w $fa2, $a0
+; LA64F-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; LA64F-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; LA64F-NEXT:    ftintrm.w.s $fa1, $fa1
+; LA64F-NEXT:    ffint.s.w $fa1, $fa1
+; LA64F-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; LA64F-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; LA64F-NEXT:    ret
 ;
 ; NOLSX-LABEL: floor_f32:
 ; NOLSX:       # %bb.0: # %entry
-; NOLSX-NEXT:    pcaddu18i $t8, %call36(floorf)
-; NOLSX-NEXT:    jr $t8
+; NOLSX-NEXT:    fabs.s $fa1, $fa0
+; NOLSX-NEXT:    lu12i.w $a0, 307200
+; NOLSX-NEXT:    movgr2fr.w $fa2, $a0
+; NOLSX-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrm.w.s $fa1, $fa1
+; NOLSX-NEXT:    ffint.s.w $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: floor_f32:
 ; LSX:       # %bb.0: # %entry
@@ -130,8 +170,16 @@ define double @floor_f64(double %i) nounwind {
 ;
 ; NOLSX-LABEL: floor_f64:
 ; NOLSX:       # %bb.0: # %entry
-; NOLSX-NEXT:    pcaddu18i $t8, %call36(floor)
-; NOLSX-NEXT:    jr $t8
+; NOLSX-NEXT:    fabs.d $fa1, $fa0
+; NOLSX-NEXT:    lu52i.d $a0, $zero, 1075
+; NOLSX-NEXT:    movgr2fr.d $fa2, $a0
+; NOLSX-NEXT:    fcmp.clt.d $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrm.l.d $fa1, $fa1
+; NOLSX-NEXT:    ffint.d.l $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.d $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: floor_f64:
 ; LSX:       # %bb.0: # %entry
@@ -153,13 +201,29 @@ define float @trunc_f32(float %i) nounwind {
 ;
 ; LA64F-LABEL: trunc_f32:
 ; LA64F:       # %bb.0: # %entry
-; LA64F-NEXT:    pcaddu18i $t8, %call36(truncf)
-; LA64F-NEXT:    jr $t8
+; LA64F-NEXT:    fabs.s $fa1, $fa0
+; LA64F-NEXT:    lu12i.w $a0, 307200
+; LA64F-NEXT:    movgr2fr.w $fa2, $a0
+; LA64F-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; LA64F-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; LA64F-NEXT:    ftintrz.w.s $fa1, $fa1
+; LA64F-NEXT:    ffint.s.w $fa1, $fa1
+; LA64F-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; LA64F-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; LA64F-NEXT:    ret
 ;
 ; NOLSX-LABEL: trunc_f32:
 ; NOLSX:       # %bb.0: # %entry
-; NOLSX-NEXT:    pcaddu18i $t8, %call36(truncf)
-; NOLSX-NEXT:    jr $t8
+; NOLSX-NEXT:    fabs.s $fa1, $fa0
+; NOLSX-NEXT:    lu12i.w $a0, 307200
+; NOLSX-NEXT:    movgr2fr.w $fa2, $a0
+; NOLSX-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrz.w.s $fa1, $fa1
+; NOLSX-NEXT:    ffint.s.w $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: trunc_f32:
 ; LSX:       # %bb.0: # %entry
@@ -200,8 +264,16 @@ define double @trunc_f64(double %i) nounwind {
 ;
 ; NOLSX-LABEL: trunc_f64:
 ; NOLSX:       # %bb.0: # %entry
-; NOLSX-NEXT:    pcaddu18i $t8, %call36(trunc)
-; NOLSX-NEXT:    jr $t8
+; NOLSX-NEXT:    fabs.d $fa1, $fa0
+; NOLSX-NEXT:    lu52i.d $a0, $zero, 1075
+; NOLSX-NEXT:    movgr2fr.d $fa2, $a0
+; NOLSX-NEXT:    fcmp.clt.d $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrz.l.d $fa1, $fa1
+; NOLSX-NEXT:    ffint.d.l $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.d $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: trunc_f64:
 ; LSX:       # %bb.0: # %entry
@@ -223,13 +295,29 @@ define float @roundeven_f32(float %i) nounwind {
 ;
 ; LA64F-LABEL: roundeven_f32:
 ; LA64F:       # %bb.0: # %entry
-; LA64F-NEXT:    pcaddu18i $t8, %call36(roundevenf)
-; LA64F-NEXT:    jr $t8
+; LA64F-NEXT:    fabs.s $fa1, $fa0
+; LA64F-NEXT:    lu12i.w $a0, 307200
+; LA64F-NEXT:    movgr2fr.w $fa2, $a0
+; LA64F-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; LA64F-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; LA64F-NEXT:    ftintrne.w.s $fa1, $fa1
+; LA64F-NEXT:    ffint.s.w $fa1, $fa1
+; LA64F-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; LA64F-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; LA64F-NEXT:    ret
 ;
 ; NOLSX-LABEL: roundeven_f32:
 ; NOLSX:       # %bb.0: # %entry
-; NOLSX-NEXT:    pcaddu18i $t8, %call36(roundevenf)
-; NOLSX-NEXT:    jr $t8
+; NOLSX-NEXT:    fabs.s $fa1, $fa0
+; NOLSX-NEXT:    lu12i.w $a0, 307200
+; NOLSX-NEXT:    movgr2fr.w $fa2, $a0
+; NOLSX-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrne.w.s $fa1, $fa1
+; NOLSX-NEXT:    ffint.s.w $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: roundeven_f32:
 ; LSX:       # %bb.0: # %entry
@@ -270,8 +358,16 @@ define double @roundeven_f64(double %i) nounwind {
 ;
 ; NOLSX-LABEL: roundeven_f64:
 ; NOLSX:       # %bb.0: # %entry
-; NOLSX-NEXT:    pcaddu18i $t8, %call36(roundeven)
-; NOLSX-NEXT:    jr $t8
+; NOLSX-NEXT:    fabs.d $fa1, $fa0
+; NOLSX-NEXT:    lu52i.d $a0, $zero, 1075
+; NOLSX-NEXT:    movgr2fr.d $fa2, $a0
+; NOLSX-NEXT:    fcmp.clt.d $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrne.l.d $fa1, $fa1
+; NOLSX-NEXT:    ffint.d.l $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.d $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: roundeven_f64:
 ; LSX:       # %bb.0: # %entry
@@ -369,14 +465,17 @@ define i64 @floor_f32_i64(float %x) nounwind {
 ;
 ; LA64F-LABEL: floor_f32_i64:
 ; LA64F:       # %bb.0:
-; LA64F-NEXT:    addi.d $sp, $sp, -16
-; LA64F-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
-; LA64F-NEXT:    pcaddu18i $ra, %call36(floorf)
-; LA64F-NEXT:    jirl $ra, $ra, 0
+; LA64F-NEXT:    fabs.s $fa1, $fa0
+; LA64F-NEXT:    lu12i.w $a0, 307200
+; LA64F-NEXT:    movgr2fr.w $fa2, $a0
+; LA64F-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; LA64F-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; LA64F-NEXT:    ftintrm.w.s $fa1, $fa1
+; LA64F-NEXT:    ffint.s.w $fa1, $fa1
+; LA64F-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; LA64F-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
 ; LA64F-NEXT:    ftintrz.w.s $fa0, $fa0
 ; LA64F-NEXT:    movfr2gr.s $a0, $fa0
-; LA64F-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
-; LA64F-NEXT:    addi.d $sp, $sp, 16
 ; LA64F-NEXT:    ret
 ;
 ; CHECK-LABEL: floor_f32_i64:
@@ -497,14 +596,17 @@ define i64 @ceil_f32_i64(float %x) nounwind {
 ;
 ; LA64F-LABEL: ceil_f32_i64:
 ; LA64F:       # %bb.0:
-; LA64F-NEXT:    addi.d $sp, $sp, -16
-; LA64F-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
-; LA64F-NEXT:    pcaddu18i $ra, %call36(ceilf)
-; LA64F-NEXT:    jirl $ra, $ra, 0
+; LA64F-NEXT:    fabs.s $fa1, $fa0
+; LA64F-NEXT:    lu12i.w $a0, 307200
+; LA64F-NEXT:    movgr2fr.w $fa2, $a0
+; LA64F-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; LA64F-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; LA64F-NEXT:    ftintrp.w.s $fa1, $fa1
+; LA64F-NEXT:    ffint.s.w $fa1, $fa1
+; LA64F-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; LA64F-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
 ; LA64F-NEXT:    ftintrz.w.s $fa0, $fa0
 ; LA64F-NEXT:    movfr2gr.s $a0, $fa0
-; LA64F-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
-; LA64F-NEXT:    addi.d $sp, $sp, 16
 ; LA64F-NEXT:    ret
 ;
 ; CHECK-LABEL: ceil_f32_i64:
@@ -740,14 +842,17 @@ define i64 @roundeven_f32_i64(float %x) nounwind {
 ;
 ; LA64F-LABEL: roundeven_f32_i64:
 ; LA64F:       # %bb.0:
-; LA64F-NEXT:    addi.d $sp, $sp, -16
-; LA64F-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
-; LA64F-NEXT:    pcaddu18i $ra, %call36(roundevenf)
-; LA64F-NEXT:    jirl $ra, $ra, 0
+; LA64F-NEXT:    fabs.s $fa1, $fa0
+; LA64F-NEXT:    lu12i.w $a0, 307200
+; LA64F-NEXT:    movgr2fr.w $fa2, $a0
+; LA64F-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; LA64F-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; LA64F-NEXT:    ftintrne.w.s $fa1, $fa1
+; LA64F-NEXT:    ffint.s.w $fa1, $fa1
+; LA64F-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; LA64F-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
 ; LA64F-NEXT:    ftintrz.w.s $fa0, $fa0
 ; LA64F-NEXT:    movfr2gr.s $a0, $fa0
-; LA64F-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
-; LA64F-NEXT:    addi.d $sp, $sp, 16
 ; LA64F-NEXT:    ret
 ;
 ; CHECK-LABEL: roundeven_f32_i64:
@@ -1028,34 +1133,36 @@ define i32 @floor_f32_i32_multiuse(float %x, ptr %p) nounwind {
 ;
 ; LA64F-LABEL: floor_f32_i32_multiuse:
 ; LA64F:       # %bb.0:
-; LA64F-NEXT:    addi.d $sp, $sp, -16
-; LA64F-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
-; LA64F-NEXT:    st.d $fp, $sp, 0 # 8-byte Folded Spill
-; LA64F-NEXT:    move $fp, $a0
-; LA64F-NEXT:    pcaddu18i $ra, %call36(floorf)
-; LA64F-NEXT:    jirl $ra, $ra, 0
+; LA64F-NEXT:    fabs.s $fa1, $fa0
+; LA64F-NEXT:    lu12i.w $a1, 307200
+; LA64F-NEXT:    movgr2fr.w $fa2, $a1
+; LA64F-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; LA64F-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; LA64F-NEXT:    ftintrm.w.s $fa1, $fa1
+; LA64F-NEXT:    ffint.s.w $fa1, $fa1
+; LA64F-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; LA64F-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
 ; LA64F-NEXT:    ftintrz.w.s $fa1, $fa0
-; LA64F-NEXT:    movfr2gr.s $a0, $fa1
-; LA64F-NEXT:    fst.s $fa0, $fp, 0
-; LA64F-NEXT:    ld.d $fp, $sp, 0 # 8-byte Folded Reload
-; LA64F-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
-; LA64F-NEXT:    addi.d $sp, $sp, 16
+; LA64F-NEXT:    movfr2gr.s $a1, $fa1
+; LA64F-NEXT:    fst.s $fa0, $a0, 0
+; LA64F-NEXT:    move $a0, $a1
 ; LA64F-NEXT:    ret
 ;
 ; NOLSX-LABEL: floor_f32_i32_multiuse:
 ; NOLSX:       # %bb.0:
-; NOLSX-NEXT:    addi.d $sp, $sp, -16
-; NOLSX-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
-; NOLSX-NEXT:    st.d $fp, $sp, 0 # 8-byte Folded Spill
-; NOLSX-NEXT:    move $fp, $a0
-; NOLSX-NEXT:    pcaddu18i $ra, %call36(floorf)
-; NOLSX-NEXT:    jirl $ra, $ra, 0
+; NOLSX-NEXT:    fabs.s $fa1, $fa0
+; NOLSX-NEXT:    lu12i.w $a1, 307200
+; NOLSX-NEXT:    movgr2fr.w $fa2, $a1
+; NOLSX-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrm.w.s $fa1, $fa1
+; NOLSX-NEXT:    ffint.s.w $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
 ; NOLSX-NEXT:    ftintrz.w.s $fa1, $fa0
-; NOLSX-NEXT:    movfr2gr.s $a0, $fa1
-; NOLSX-NEXT:    fst.s $fa0, $fp, 0
-; NOLSX-NEXT:    ld.d $fp, $sp, 0 # 8-byte Folded Reload
-; NOLSX-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
-; NOLSX-NEXT:    addi.d $sp, $sp, 16
+; NOLSX-NEXT:    movfr2gr.s $a1, $fa1
+; NOLSX-NEXT:    fst.s $fa0, $a0, 0
+; NOLSX-NEXT:    move $a0, $a1
 ; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: floor_f32_i32_multiuse:
@@ -1420,46 +1527,52 @@ define i16 @floor_f32_i16_sat(float %x) nounwind {
 ;
 ; LA64F-LABEL: floor_f32_i16_sat:
 ; LA64F:       # %bb.0:
-; LA64F-NEXT:    addi.d $sp, $sp, -16
-; LA64F-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
-; LA64F-NEXT:    pcaddu18i $ra, %call36(floorf)
-; LA64F-NEXT:    jirl $ra, $ra, 0
+; LA64F-NEXT:    fabs.s $fa1, $fa0
+; LA64F-NEXT:    lu12i.w $a0, 307200
+; LA64F-NEXT:    movgr2fr.w $fa2, $a0
+; LA64F-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; LA64F-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; LA64F-NEXT:    ftintrm.w.s $fa1, $fa1
+; LA64F-NEXT:    ffint.s.w $fa1, $fa1
+; LA64F-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; LA64F-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; LA64F-NEXT:    fcmp.cun.s $fcc0, $fa0, $fa0
 ; LA64F-NEXT:    lu12i.w $a0, -233472
 ; LA64F-NEXT:    movgr2fr.w $fa1, $a0
-; LA64F-NEXT:    fmax.s $fa1, $fa0, $fa1
+; LA64F-NEXT:    fmax.s $fa0, $fa0, $fa1
 ; LA64F-NEXT:    lu12i.w $a0, 290815
 ; LA64F-NEXT:    ori $a0, $a0, 3584
-; LA64F-NEXT:    movgr2fr.w $fa2, $a0
-; LA64F-NEXT:    fmin.s $fa1, $fa1, $fa2
-; LA64F-NEXT:    ftintrz.w.s $fa1, $fa1
-; LA64F-NEXT:    fcmp.cun.s $fcc0, $fa0, $fa0
-; LA64F-NEXT:    movfr2gr.s $a0, $fa1
+; LA64F-NEXT:    movgr2fr.w $fa1, $a0
+; LA64F-NEXT:    fmin.s $fa0, $fa0, $fa1
+; LA64F-NEXT:    ftintrz.w.s $fa0, $fa0
+; LA64F-NEXT:    movfr2gr.s $a0, $fa0
 ; LA64F-NEXT:    movcf2gr $a1, $fcc0
 ; LA64F-NEXT:    masknez $a0, $a0, $a1
-; LA64F-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
-; LA64F-NEXT:    addi.d $sp, $sp, 16
 ; LA64F-NEXT:    ret
 ;
 ; NOLSX-LABEL: floor_f32_i16_sat:
 ; NOLSX:       # %bb.0:
-; NOLSX-NEXT:    addi.d $sp, $sp, -16
-; NOLSX-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
-; NOLSX-NEXT:    pcaddu18i $ra, %call36(floorf)
-; NOLSX-NEXT:    jirl $ra, $ra, 0
+; NOLSX-NEXT:    fabs.s $fa1, $fa0
+; NOLSX-NEXT:    lu12i.w $a0, 307200
+; NOLSX-NEXT:    movgr2fr.w $fa2, $a0
+; NOLSX-NEXT:    fcmp.clt.s $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrm.w.s $fa1, $fa1
+; NOLSX-NEXT:    ffint.s.w $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.s $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
+; NOLSX-NEXT:    fcmp.cun.s $fcc0, $fa0, $fa0
 ; NOLSX-NEXT:    lu12i.w $a0, -233472
 ; NOLSX-NEXT:    movgr2fr.w $fa1, $a0
-; NOLSX-NEXT:    fmax.s $fa1, $fa0, $fa1
+; NOLSX-NEXT:    fmax.s $fa0, $fa0, $fa1
 ; NOLSX-NEXT:    lu12i.w $a0, 290815
 ; NOLSX-NEXT:    ori $a0, $a0, 3584
-; NOLSX-NEXT:    movgr2fr.w $fa2, $a0
-; NOLSX-NEXT:    fmin.s $fa1, $fa1, $fa2
-; NOLSX-NEXT:    ftintrz.l.s $fa1, $fa1
-; NOLSX-NEXT:    fcmp.cun.s $fcc0, $fa0, $fa0
-; NOLSX-NEXT:    movfr2gr.d $a0, $fa1
+; NOLSX-NEXT:    movgr2fr.w $fa1, $a0
+; NOLSX-NEXT:    fmin.s $fa0, $fa0, $fa1
+; NOLSX-NEXT:    ftintrz.l.s $fa0, $fa0
+; NOLSX-NEXT:    movfr2gr.d $a0, $fa0
 ; NOLSX-NEXT:    movcf2gr $a1, $fcc0
 ; NOLSX-NEXT:    masknez $a0, $a0, $a1
-; NOLSX-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
-; NOLSX-NEXT:    addi.d $sp, $sp, 16
 ; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: floor_f32_i16_sat:
@@ -1599,18 +1712,19 @@ define i32 @roundeven_f64_i32_multiuse(double %x, ptr %p) nounwind {
 ;
 ; NOLSX-LABEL: roundeven_f64_i32_multiuse:
 ; NOLSX:       # %bb.0:
-; NOLSX-NEXT:    addi.d $sp, $sp, -16
-; NOLSX-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
-; NOLSX-NEXT:    st.d $fp, $sp, 0 # 8-byte Folded Spill
-; NOLSX-NEXT:    move $fp, $a0
-; NOLSX-NEXT:    pcaddu18i $ra, %call36(roundeven)
-; NOLSX-NEXT:    jirl $ra, $ra, 0
+; NOLSX-NEXT:    fabs.d $fa1, $fa0
+; NOLSX-NEXT:    lu52i.d $a1, $zero, 1075
+; NOLSX-NEXT:    movgr2fr.d $fa2, $a1
+; NOLSX-NEXT:    fcmp.clt.d $fcc0, $fa1, $fa2
+; NOLSX-NEXT:    fsel $fa1, $fa2, $fa0, $fcc0
+; NOLSX-NEXT:    ftintrne.l.d $fa1, $fa1
+; NOLSX-NEXT:    ffint.d.l $fa1, $fa1
+; NOLSX-NEXT:    fcopysign.d $fa1, $fa1, $fa0
+; NOLSX-NEXT:    fsel $fa0, $fa0, $fa1, $fcc0
 ; NOLSX-NEXT:    ftintrz.w.d $fa1, $fa0
-; NOLSX-NEXT:    movfr2gr.s $a0, $fa1
-; NOLSX-NEXT:    fst.d $fa0, $fp, 0
-; NOLSX-NEXT:    ld.d $fp, $sp, 0 # 8-byte Folded Reload
-; NOLSX-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
-; NOLSX-NEXT:    addi.d $sp, $sp, 16
+; NOLSX-NEXT:    movfr2gr.s $a1, $fa1
+; NOLSX-NEXT:    fst.d $fa0, $a0, 0
+; NOLSX-NEXT:    move $a0, $a1
 ; NOLSX-NEXT:    ret
 ;
 ; LSX-LABEL: roundeven_f64_i32_multiuse:

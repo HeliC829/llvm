@@ -293,6 +293,14 @@ LoongArchTargetLowering::LoongArchTargetLowering(const TargetMachine &TM,
     }
   }
 
+  if (Subtarget.is64Bit() && !Subtarget.hasExtLSX()) {
+    for (MVT VT : {MVT::f32, MVT::f64})
+      if (isTypeLegal(VT))
+        setOperationAction(
+            {ISD::FCEIL, ISD::FFLOOR, ISD::FTRUNC, ISD::FROUNDEVEN}, VT,
+            Custom);
+  }
+
   // Set operations for 'LSX' feature.
 
   if (Subtarget.hasExtLSX()) {
@@ -623,6 +631,8 @@ bool LoongArchTargetLowering::isOffsetFoldingLegal(
   return false;
 }
 
+static SDValue lowerScalarFPRounding(SDValue Op, SelectionDAG &DAG);
+
 SDValue LoongArchTargetLowering::LowerOperation(SDValue Op,
                                                 SelectionDAG &DAG) const {
   switch (Op.getOpcode()) {
@@ -654,6 +664,11 @@ SDValue LoongArchTargetLowering::LowerOperation(SDValue Op,
     return lowerShiftRightParts(Op, DAG, false);
   case ISD::ConstantPool:
     return lowerConstantPool(Op, DAG);
+  case ISD::FCEIL:
+  case ISD::FFLOOR:
+  case ISD::FTRUNC:
+  case ISD::FROUNDEVEN:
+    return lowerScalarFPRounding(Op, DAG);
   case ISD::FLDEXP:
     return lowerFLDEXP(Op, DAG);
   case ISD::FP_TO_SINT:
@@ -10448,6 +10463,29 @@ static std::optional<unsigned> getRoundingFTINTOpcode(unsigned RoundOpc) {
   default:
     return std::nullopt;
   }
+}
+
+static SDValue lowerScalarFPRounding(SDValue Op, SelectionDAG &DAG) {
+  SDLoc DL(Op);
+  MVT VT = Op.getSimpleValueType();
+  SDValue Src = Op.getOperand(0);
+
+  // At and above 2^(precision - 1), all finite values are already integral.
+  // Substitute the limit before FTINT so large values, infinities and NaNs
+  // cannot cause an invalid integer conversion. The conversion back is exact.
+  SDValue Limit = DAG.getConstantFP(VT == MVT::f32 ? 0x1p23 : 0x1p52, DL, VT);
+  SDValue Abs = DAG.getNode(ISD::FABS, DL, VT, Src);
+  SDValue Small = DAG.getSetCC(DL, MVT::i64, Abs, Limit, ISD::SETOLT);
+  SDValue Safe = DAG.getSelect(DL, VT, Small, Src, Limit);
+  unsigned Opc = Op.getOpcode() == ISD::FTRUNC
+                     ? LoongArchISD::FTINT
+                     : *getRoundingFTINTOpcode(Op.getOpcode());
+  SDValue Int = DAG.getNode(Opc, DL, VT, Safe);
+  SDValue Rounded = DAG.getNode(LoongArchISD::SITOF, DL, VT, Int);
+
+  // Restore the sign of zero lost in the integer round trip.
+  Rounded = DAG.getNode(ISD::FCOPYSIGN, DL, VT, Rounded, Src);
+  return DAG.getSelect(DL, VT, Small, Rounded, Src);
 }
 
 // Fold rounding into a scalar FP_TO_SINT or FP_TO_SINT_SAT before the rounding
