@@ -1550,6 +1550,85 @@ define i32 @floor_v1f32_v1i32_sat(<1 x float> %x) nounwind {
   ret i32 %scalar
 }
 
+define i32 @roundeven_f64_i32_multiuse(double %x, ptr %p) nounwind {
+; LA32F-LABEL: roundeven_f64_i32_multiuse:
+; LA32F:       # %bb.0:
+; LA32F-NEXT:    addi.w $sp, $sp, -16
+; LA32F-NEXT:    st.w $ra, $sp, 12 # 4-byte Folded Spill
+; LA32F-NEXT:    st.w $fp, $sp, 8 # 4-byte Folded Spill
+; LA32F-NEXT:    move $fp, $a2
+; LA32F-NEXT:    bl roundeven
+; LA32F-NEXT:    st.w $a1, $fp, 4
+; LA32F-NEXT:    st.w $a0, $fp, 0
+; LA32F-NEXT:    bl __fixdfsi
+; LA32F-NEXT:    ld.w $fp, $sp, 8 # 4-byte Folded Reload
+; LA32F-NEXT:    ld.w $ra, $sp, 12 # 4-byte Folded Reload
+; LA32F-NEXT:    addi.w $sp, $sp, 16
+; LA32F-NEXT:    ret
+;
+; LA32D-LABEL: roundeven_f64_i32_multiuse:
+; LA32D:       # %bb.0:
+; LA32D-NEXT:    addi.w $sp, $sp, -16
+; LA32D-NEXT:    st.w $ra, $sp, 12 # 4-byte Folded Spill
+; LA32D-NEXT:    st.w $fp, $sp, 8 # 4-byte Folded Spill
+; LA32D-NEXT:    move $fp, $a0
+; LA32D-NEXT:    bl roundeven
+; LA32D-NEXT:    ftintrz.w.d $fa1, $fa0
+; LA32D-NEXT:    movfr2gr.s $a0, $fa1
+; LA32D-NEXT:    fst.d $fa0, $fp, 0
+; LA32D-NEXT:    ld.w $fp, $sp, 8 # 4-byte Folded Reload
+; LA32D-NEXT:    ld.w $ra, $sp, 12 # 4-byte Folded Reload
+; LA32D-NEXT:    addi.w $sp, $sp, 16
+; LA32D-NEXT:    ret
+;
+; LA64F-LABEL: roundeven_f64_i32_multiuse:
+; LA64F:       # %bb.0:
+; LA64F-NEXT:    addi.d $sp, $sp, -16
+; LA64F-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
+; LA64F-NEXT:    st.d $fp, $sp, 0 # 8-byte Folded Spill
+; LA64F-NEXT:    move $fp, $a1
+; LA64F-NEXT:    pcaddu18i $ra, %call36(roundeven)
+; LA64F-NEXT:    jirl $ra, $ra, 0
+; LA64F-NEXT:    st.d $a0, $fp, 0
+; LA64F-NEXT:    pcaddu18i $ra, %call36(__fixdfsi)
+; LA64F-NEXT:    jirl $ra, $ra, 0
+; LA64F-NEXT:    ld.d $fp, $sp, 0 # 8-byte Folded Reload
+; LA64F-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
+; LA64F-NEXT:    addi.d $sp, $sp, 16
+; LA64F-NEXT:    ret
+;
+; NOLSX-LABEL: roundeven_f64_i32_multiuse:
+; NOLSX:       # %bb.0:
+; NOLSX-NEXT:    addi.d $sp, $sp, -16
+; NOLSX-NEXT:    st.d $ra, $sp, 8 # 8-byte Folded Spill
+; NOLSX-NEXT:    st.d $fp, $sp, 0 # 8-byte Folded Spill
+; NOLSX-NEXT:    move $fp, $a0
+; NOLSX-NEXT:    pcaddu18i $ra, %call36(roundeven)
+; NOLSX-NEXT:    jirl $ra, $ra, 0
+; NOLSX-NEXT:    ftintrz.w.d $fa1, $fa0
+; NOLSX-NEXT:    movfr2gr.s $a0, $fa1
+; NOLSX-NEXT:    fst.d $fa0, $fp, 0
+; NOLSX-NEXT:    ld.d $fp, $sp, 0 # 8-byte Folded Reload
+; NOLSX-NEXT:    ld.d $ra, $sp, 8 # 8-byte Folded Reload
+; NOLSX-NEXT:    addi.d $sp, $sp, 16
+; NOLSX-NEXT:    ret
+;
+; LSX-LABEL: roundeven_f64_i32_multiuse:
+; LSX:       # %bb.0:
+; LSX-NEXT:    # kill: def $f0_64 killed $f0_64 def $vr0
+; LSX-NEXT:    vreplvei.d $vr0, $vr0, 0
+; LSX-NEXT:    vfrintrne.d $vr0, $vr0
+; LSX-NEXT:    ftintrz.w.d $fa1, $fa0
+; LSX-NEXT:    movfr2gr.s $a1, $fa1
+; LSX-NEXT:    fst.d $fa0, $a0, 0
+; LSX-NEXT:    move $a0, $a1
+; LSX-NEXT:    ret
+  %rounded = call double @llvm.roundeven.f64(double %x)
+  store double %rounded, ptr %p
+  %result = fptosi double %rounded to i32
+  ret i32 %result
+}
+
 declare float @llvm.ceil.f32(float)
 declare double @llvm.ceil.f64(double)
 declare float @llvm.floor.f32(float)
